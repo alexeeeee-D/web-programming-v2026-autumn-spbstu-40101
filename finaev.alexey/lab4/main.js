@@ -56,7 +56,9 @@ function render() {
       render();
     });
 
-    card.querySelector('.remove-friend').addEventListener('click', async (e) => {
+    card
+      .querySelector('.remove-friend')
+      .addEventListener('click', async (e) => {
         const userId = Number(e.target.dataset.userid);
 
         const friendIdStr = prompt(
