@@ -26,7 +26,6 @@ export default function Square({
           {pieceSymbols[piece]}
         </span>
       )}
-      {}
       {isValidMove && (
         <div className="move-indicator" data-testid="available-move" />
       )}
