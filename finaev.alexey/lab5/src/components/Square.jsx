@@ -22,7 +22,7 @@ export default function Square({
   return (
     <div className={className} onClick={onClick} data-testid="chess-cell">
       {piece && (
-        <span className="piece" data-testid="chess-piece">
+        <span className="piece" data-testid="movable-piece">
           {pieceSymbols[piece]}
         </span>
       )}
