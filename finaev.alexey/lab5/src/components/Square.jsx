@@ -13,8 +13,12 @@ export default function Square({
   const isBlack = (x + y) % 2 !== 0;
 
   let className = `square ${isBlack ? 'black' : 'white'}`;
-  if (isSelected) {className += ' selected';}
-  if (isValidMove) {className += ' valid-move';}
+  if (isSelected) {
+    className += ' selected';
+  }
+  if (isValidMove) {
+    className += ' valid-move';
+  }
 
   return (
     <div className={className} onClick={onClick} data-testid="chess-cell">
