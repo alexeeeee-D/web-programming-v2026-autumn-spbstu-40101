@@ -81,7 +81,6 @@ export default function App() {
 
     if (selectedSquare !== null && validMoves.includes(index)) {
       const newBoard = [...board];
-      const targetPiece = newBoard[index];
 
       newBoard[index] = newBoard[selectedSquare];
       newBoard[selectedSquare] = null;

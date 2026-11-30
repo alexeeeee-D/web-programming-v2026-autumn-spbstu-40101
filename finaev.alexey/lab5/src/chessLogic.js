@@ -17,13 +17,13 @@ export const isWhite = (piece) => piece && piece === piece.toUpperCase();
 export const isBlack = (piece) => piece && piece === piece.toLowerCase();
 
 export const isEnemy = (piece, turn) => {
-  if (!piece) return false;
+  if (!piece) {return false;}
   return turn === 'w' ? isBlack(piece) : isWhite(piece);
 };
 
 export function getPseudoMoves(board, index, turn) {
   const piece = board[index];
-  if (!piece) return [];
+  if (!piece) {return [];}
 
   const moves = [];
   const x = index % 8;
@@ -45,7 +45,7 @@ export function getPseudoMoves(board, index, turn) {
       const ny = y + dir;
       if (nx >= 0 && nx < 8 && ny >= 0 && ny < 8) {
         const targetIndex = ny * 8 + nx;
-        if (isEnemy(board[targetIndex], turn)) moves.push(targetIndex);
+        if (isEnemy(board[targetIndex], turn)) {moves.push(targetIndex);}
       }
     });
   }
@@ -58,7 +58,7 @@ export function getPseudoMoves(board, index, turn) {
         const tx = target % 8;
         if (Math.abs(tx - x) <= 2) {
           if (!board[target] || isEnemy(board[target], turn))
-            moves.push(target);
+            {moves.push(target);}
         }
       }
     });
@@ -74,7 +74,7 @@ export function getPseudoMoves(board, index, turn) {
         if (!targetPiece) {
           moves.push(targetIndex);
         } else {
-          if (isEnemy(targetPiece, turn)) moves.push(targetIndex);
+          if (isEnemy(targetPiece, turn)) {moves.push(targetIndex);}
           break;
         }
         nx += dx;
@@ -84,21 +84,21 @@ export function getPseudoMoves(board, index, turn) {
   };
 
   if (type === 'r')
-    slide([
+    {slide([
       [0, 1],
       [0, -1],
       [1, 0],
       [-1, 0],
-    ]);
+    ]);}
   if (type === 'b')
-    slide([
+    {slide([
       [1, 1],
       [1, -1],
       [-1, 1],
       [-1, -1],
-    ]);
+    ]);}
   if (type === 'q')
-    slide([
+    {slide([
       [0, 1],
       [0, -1],
       [1, 0],
@@ -107,9 +107,9 @@ export function getPseudoMoves(board, index, turn) {
       [1, -1],
       [-1, 1],
       [-1, -1],
-    ]);
+    ]);}
   if (type === 'k')
-    slide([
+    {slide([
       [0, 1],
       [0, -1],
       [1, 0],
@@ -118,7 +118,7 @@ export function getPseudoMoves(board, index, turn) {
       [1, -1],
       [-1, 1],
       [-1, -1],
-    ]);
+    ]);}
 
   return moves;
 }
@@ -126,13 +126,13 @@ export function getPseudoMoves(board, index, turn) {
 export function isKingInCheck(board, turn) {
   const kingPiece = turn === 'w' ? 'K' : 'k';
   const kingIndex = board.indexOf(kingPiece);
-  if (kingIndex === -1) return false;
+  if (kingIndex === -1) {return false;}
 
   const enemyTurn = turn === 'w' ? 'b' : 'w';
   for (let i = 0; i < 64; i++) {
     if (board[i] && isEnemy(board[i], turn)) {
       const moves = getPseudoMoves(board, i, enemyTurn);
-      if (moves.includes(kingIndex)) return true;
+      if (moves.includes(kingIndex)) {return true;}
     }
   }
   return false;
@@ -149,11 +149,11 @@ export function getValidMoves(board, index, turn) {
 }
 
 export function isCheckmate(board, turn) {
-  if (!isKingInCheck(board, turn)) return false;
+  if (!isKingInCheck(board, turn)) {return false;}
 
   for (let i = 0; i < 64; i++) {
     if (board[i] && (turn === 'w' ? isWhite(board[i]) : isBlack(board[i]))) {
-      if (getValidMoves(board, i, turn).length > 0) return false;
+      if (getValidMoves(board, i, turn).length > 0) {return false;}
     }
   }
   return true;

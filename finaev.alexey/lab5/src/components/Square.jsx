@@ -12,8 +12,8 @@ export default function Square({
   const isBlack = (x + y) % 2 !== 0;
 
   let className = `square ${isBlack ? 'black' : 'white'}`;
-  if (isSelected) className += ' selected';
-  if (isValidMove) className += ' valid-move';
+  if (isSelected) {className += ' selected';}
+  if (isValidMove) {className += ' valid-move';}
 
   return (
     <div
@@ -21,7 +21,7 @@ export default function Square({
       onClick={onClick}
       data-testid={`square-${index}`}
     >
-      {piece && <span className="piece">{pieceSymbols[piece]}</span>}
+      {piece && <span className="piece" data-testid="movable-piece">{pieceSymbols[piece]}</span>}
     </div>
   );
 }

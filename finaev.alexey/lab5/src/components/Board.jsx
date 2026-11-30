@@ -7,7 +7,7 @@ export default function Board({
   onSquareClick,
 }) {
   return (
-    <div className="board">
+    <div className="board" data-testid="chess-board">
       {board.map((piece, index) => (
         <Square
           key={index}
