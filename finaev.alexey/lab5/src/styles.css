@@ -44,12 +44,10 @@ body {
   color: #f0d9b5;
 }
 
-/* Подсветка выбранной фигуры */
 .square.selected {
   background-color: #7b61ff;
 }
 
-/* Подсветка доступных ходов (кружочки) */
 .square.valid-move::after {
   content: '';
   width: 20px;
@@ -59,7 +57,6 @@ body {
   position: absolute;
 }
 
-/* Если на доступной клетке стоит фигура (можно съесть) */
 .square.valid-move:has(.piece)::after {
   width: 50px;
   height: 50px;

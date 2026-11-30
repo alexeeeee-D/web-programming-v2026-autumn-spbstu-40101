@@ -30,20 +30,16 @@ export function getPseudoMoves(board, index, turn) {
   const y = Math.floor(index / 8);
   const type = piece.toLowerCase();
 
-  // 1. Пешка
   if (type === 'p') {
     const dir = turn === 'w' ? -1 : 1;
     const startRow = turn === 'w' ? 6 : 1;
 
-    // Ход вперед
     if (y + dir >= 0 && y + dir < 8 && !board[index + dir * 8]) {
       moves.push(index + dir * 8);
-      // Ход на 2 клетки
       if (y === startRow && !board[index + dir * 16]) {
         moves.push(index + dir * 16);
       }
     }
-    // Взятие по диагонали
     [-1, 1].forEach((dx) => {
       const nx = x + dx;
       const ny = y + dir;
@@ -61,7 +57,6 @@ export function getPseudoMoves(board, index, turn) {
       if (target >= 0 && target < 64) {
         const tx = target % 8;
         if (Math.abs(tx - x) <= 2) {
-          // Защита от перескока через край
           if (!board[target] || isEnemy(board[target], turn))
             moves.push(target);
         }
@@ -80,7 +75,7 @@ export function getPseudoMoves(board, index, turn) {
           moves.push(targetIndex);
         } else {
           if (isEnemy(targetPiece, turn)) moves.push(targetIndex);
-          break; // Блокировка своими или взятие чужими
+          break;
         }
         nx += dx;
         ny += dy;
@@ -149,7 +144,7 @@ export function getValidMoves(board, index, turn) {
     const simBoard = [...board];
     simBoard[targetIndex] = simBoard[index];
     simBoard[index] = null;
-    return !isKingInCheck(simBoard, turn); // Ход валиден, если король НЕ под шахом
+    return !isKingInCheck(simBoard, turn);
   });
 }
 
@@ -158,7 +153,7 @@ export function isCheckmate(board, turn) {
 
   for (let i = 0; i < 64; i++) {
     if (board[i] && (turn === 'w' ? isWhite(board[i]) : isBlack(board[i]))) {
-      if (getValidMoves(board, i, turn).length > 0) return false; // Есть хоть один ход
+      if (getValidMoves(board, i, turn).length > 0) return false;
     }
   }
   return true;

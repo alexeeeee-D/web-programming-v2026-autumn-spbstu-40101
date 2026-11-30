@@ -79,7 +79,6 @@ export default function App() {
   const handleSquareClick = (index) => {
     const piece = board[index];
 
-    // Делаем ход
     if (selectedSquare !== null && validMoves.includes(index)) {
       const newBoard = [...board];
       const targetPiece = newBoard[index];
@@ -89,7 +88,6 @@ export default function App() {
 
       const nextTurn = turn === 'w' ? 'b' : 'w';
 
-      // Проверка на мат или шах
       const inCheck = isKingInCheck(newBoard, nextTurn);
       const mate = isCheckmate(newBoard, nextTurn);
 
@@ -108,7 +106,6 @@ export default function App() {
       return;
     }
 
-    // Выбор фигуры
     if (
       piece &&
       ((turn === 'w' && piece === piece.toUpperCase()) ||
