@@ -1,25 +1,37 @@
-# React + Vite
+# Лабораторная работа 5
 
-This template provides a minimal setup to get React working in Vite with HMR and
-some Oxlint rules.
+## Задание
 
-Currently, two official plugins are available:
+Создать интерактивную шахматную игру с возможностью игры против другого игрока.
+Требуемая функциональность:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react)
-  uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc)
-  uses [SWC](https://swc.rs/)
+- Отображение доски с чередующимися светлыми и темными клетками.
+- Перемещение фигур по правилам шахмат.
+- Определение конца игры (шах и мат).
+- Подсветка доступных ходов при выборе фигуры.
+- Поочередные ходы игроков.
+- Запрет ходов, оставляющих своего короля под шахом.
+- Автоматическое определение возможных ходов для каждой фигуры.
 
-## React Compiler
+## Реализация
 
-The React Compiler is not enabled on this template because of its impact on dev
-& build performances. To add it, see
-[this documentation](https://react.dev/learn/react-compiler/installation).
+Приложение разработано на React с использованием сборщика Vite. Логика разделена
+на UI-компоненты и «чистые» функции, описывающие правила игры.
 
-## Expanding the Oxlint configuration
+**Архитектура:**
 
-If you are developing a production application, we recommend using TypeScript
-with type-aware lint rules enabled. Check out the
-[TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts)
-for information on how to integrate TypeScript and Oxlint's TypeScript related
-rules in your project.
+- `App.jsx` — главный компонент, который хранит состояние игры (текущая позиция,
+  выбранная фигура, чей ход, статус игры) и обрабатывает клики по клеткам.
+- `components/Board.jsx` и `components/Square.jsx` — компоненты для отрисовки
+  игрового поля (сетка 8x8) и отдельных клеток с фигурами.
+- `chessLogic.js` — Здесь описаны правила движения фигур и проверки на шах/мат.
+- `styles.css` — стилизация доски с помощью CSS Grid, подсветка выбранной фигуры
+  и доступных ходов.
+
+Интерфейс обновляется автоматически при изменении состояния. При выборе фигуры
+на доске подсвечиваются клетки, куда она может сходить.
+
+## Запуск
+
+Для локального запуска необходимо установить зависимости внутри папки `lab5` и
+запустить сервер разработки: npm run dev
