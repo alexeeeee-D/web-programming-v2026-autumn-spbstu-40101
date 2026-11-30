@@ -129,6 +129,7 @@ export default function App() {
         selectedSquare={selectedSquare}
         validMoves={validMoves}
         onSquareClick={handleSquareClick}
+        turn={turn}
       />
     </div>
   );
