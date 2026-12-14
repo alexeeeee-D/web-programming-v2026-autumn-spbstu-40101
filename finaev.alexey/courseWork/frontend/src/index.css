@@ -1,3 +1,5 @@
+/* stylelint-disable selector-class-pattern, no-descending-specificity */
+
 @font-face {
   font-family: Rubik;
   src: url('/assets/fonts/static/Rubik-Regular.ttf');
