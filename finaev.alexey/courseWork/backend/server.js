@@ -205,5 +205,5 @@ app.post('/api/orders', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Сервер запущен на http://localhost:${PORT}`);
+  console.warn(`Сервер запущен на http://localhost:${PORT}`);
 });

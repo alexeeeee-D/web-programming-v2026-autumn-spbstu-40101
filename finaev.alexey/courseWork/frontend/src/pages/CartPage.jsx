@@ -17,7 +17,7 @@ function CartPage() {
   );
 
   const formatPrice = (price) =>
-    new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+    `${new Intl.NumberFormat('ru-RU').format(price)} ₽`;
 
   return (
     <main className="container cart-page">

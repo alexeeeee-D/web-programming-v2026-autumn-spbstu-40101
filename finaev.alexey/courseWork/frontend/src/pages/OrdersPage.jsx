@@ -95,7 +95,7 @@ function OrdersPage() {
                     <span>{item.name}</span>
                     <span>
                       {item.quantity} шт.
-                      {item.subtotal != null &&
+                      {item.subtotal !== null &&
                         ` · ${new Intl.NumberFormat('ru-RU').format(item.subtotal)} ₽`}
                     </span>
                   </div>
@@ -105,8 +105,8 @@ function OrdersPage() {
               <div className="order-card__total">
                 <span>Стоимость заказа:</span>
                 <strong>
-                  {order.total != null
-                    ? new Intl.NumberFormat('ru-RU').format(order.total) + ' ₽'
+                  {order.total !== null
+                    ? `${new Intl.NumberFormat('ru-RU').format(order.total)} ₽`
                     : 'Не указана'}
                 </strong>
               </div>

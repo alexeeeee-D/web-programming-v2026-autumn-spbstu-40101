@@ -22,7 +22,7 @@ function CheckoutPage() {
   );
 
   const formatPrice = (price) =>
-    new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+    `${new Intl.NumberFormat('ru-RU').format(price)} ₽`;
 
   async function handleSubmit(event) {
     event.preventDefault();
