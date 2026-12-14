@@ -1,17 +1,19 @@
-
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 function HomePage() {
     const [goods, setGoods] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    const { addToCart } = useCart();
 
     useEffect(() => {
         async function fetchGoods() {
             try {
-                const response = await fetch(
-                    'http://localhost:5000/api/goods'
-                );
+                const response = await fetch('http://localhost:5000/api/goods');
 
                 if (!response.ok) {
                     throw new Error('Ошибка загрузки товаров');
@@ -28,6 +30,28 @@ function HomePage() {
 
         fetchGoods();
     }, []);
+
+    // Пока в JSON нет отдельного признака популярности,
+    // используем первые 8 товаров как демонстрационную подборку.
+    const popularGoods = goods.slice(0, 8);
+
+    function showNext() {
+        setActiveIndex((current) => (current + 1) % popularGoods.length);
+    }
+
+    function showPrevious() {
+        setActiveIndex((current) =>
+            (current - 1 + popularGoods.length) % popularGoods.length
+        );
+    }
+
+    const visibleGoods = popularGoods.length > 0
+        ? [
+            popularGoods[activeIndex],
+            popularGoods[(activeIndex + 1) % popularGoods.length],
+            popularGoods[(activeIndex + 2) % popularGoods.length]
+        ]
+        : [];
 
     return (
         <main>
@@ -49,9 +73,9 @@ function HomePage() {
                             и выбери технику для своих задач.
                         </p>
 
-                        <a href="/catalog" className="primary-button">
+                        <Link to="/catalog" className="primary-button">
                             Перейти в каталог
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -62,34 +86,79 @@ function HomePage() {
                         <p className="section-label">НАШ АССОРТИМЕНТ</p>
                         <h2>Популярные товары</h2>
                     </div>
+
+                    <Link to="/catalog" className="text-link">
+                        Весь каталог →
+                    </Link>
                 </div>
 
                 {loading && <p>Загружаем товары...</p>}
-
                 {error && <p className="error">{error}</p>}
 
-                {!loading && !error && (
-                    <div className="goods-grid">
-                        {goods.map((good) => (
-                            <article className="goods-card" key={good.id}>
-                                <div className="goods-card__image">
-                                    <img src={good.image} alt={good.name} />
-                                </div>
+                {!loading && !error && popularGoods.length > 0 && (
+                    <>
+                        <div className="popular-carousel">
+                            <button
+                                className="carousel-arrow"
+                                onClick={showPrevious}
+                                aria-label="Предыдущие товары"
+                            >
+                                &#10094;
+                            </button>
 
-                                <div className="goods-card__info">
-                                    <h3>{good.name}</h3>
+                            <div className="popular-carousel__items">
+                                {visibleGoods.map((good) => (
+                                    <article className="goods-card" key={good.id}>
+                                        <div className="goods-card__image">
+                                            <img src={good.image} alt={good.name} />
+                                        </div>
 
-                                    <p className="goods-card__category">
-                                        Электроника
-                                    </p>
+                                        <div className="goods-card__info">
+                                            <h3>{good.name}</h3>
 
-                                    <button className="goods-card__button">
-                                        Подробнее
-                                    </button>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
+                                            <p className="goods-card__category">
+                                                Электроника
+                                            </p>
+
+                                            <p className="goods-card__price">
+                                                {Number(good.price).toLocaleString('ru-RU')} ₽
+                                            </p>
+
+                                            <button
+                                                className="goods-card__button"
+                                                onClick={() => addToCart(good)}
+                                            >
+                                                В корзину
+                                            </button>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+
+                            <button
+                                className="carousel-arrow"
+                                onClick={showNext}
+                                aria-label="Следующие товары"
+                            >
+                                &#10095;
+                            </button>
+                        </div>
+
+                        <div className="carousel-dots">
+                            {popularGoods.map((good, index) => (
+                                <button
+                                    key={good.id}
+                                    className={`carousel-dot ${index === activeIndex ? 'active' : ''}`}
+                                    onClick={() => setActiveIndex(index)}
+                                    aria-label={`Показать товар ${index + 1}`}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
+
+                {!loading && !error && popularGoods.length === 0 && (
+                    <p>Товары пока отсутствуют.</p>
                 )}
             </section>
         </main>

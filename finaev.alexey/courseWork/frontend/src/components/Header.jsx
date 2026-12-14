@@ -1,26 +1,46 @@
 
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+
 function Header() {
+    const { totalItems } = useCart();
+
+    const [user, setUser] = useState(() =>
+        JSON.parse(localStorage.getItem('gadget-hub-user') || 'null')
+    );
+
+    function logout() {
+        localStorage.removeItem('gadget-hub-user');
+        setUser(null);
+    }
+
     return (
         <header className="header">
             <div className="container header__inner">
-                <a href="/" className="logo">
+                <Link to="/" className="logo">
                     GADGET<span>HUB</span>
-                </a>
+                </Link>
 
                 <nav className="header__nav">
-                    <a href="/">Главная</a>
-                    <a href="/catalog">Каталог</a>
-                    <a href="/orders">Мои заказы</a>
+                    <Link to="/">Главная</Link>
+                    <Link to="/catalog">Каталог</Link>
+                    <Link to="/orders">Мои заказы</Link>
                 </nav>
 
                 <div className="header__actions">
-                    <button className="header__button">
-                        Войти
-                    </button>
+                    {user ? (
+                        <>
+                            <span>{user.name}</span>
+                            <button onClick={logout}>Выйти</button>
+                        </>
+                    ) : (
+                        <Link to="/login">Личный кабинет</Link>
+                    )}
 
-                    <button className="header__cart">
-                        Корзина
-                    </button>
+                    <Link to="/cart" className="header__cart">
+                        Корзина ({totalItems})
+                    </Link>
                 </div>
             </div>
         </header>
