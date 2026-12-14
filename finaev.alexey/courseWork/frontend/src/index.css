@@ -1,25 +1,25 @@
 @font-face {
-  font-family: 'Rubik';
+  font-family: Rubik;
   src: url('/assets/fonts/static/Rubik-Regular.ttf');
   font-weight: 400;
 }
 
 @font-face {
-  font-family: 'Rubik';
+  font-family: Rubik;
   src: url('/assets/fonts/static/Rubik-Medium.ttf');
   font-weight: 500;
 }
 
 @font-face {
-  font-family: 'Rubik';
+  font-family: Rubik;
   src: url('/assets/fonts/static/Rubik-Bold.ttf');
   font-weight: 700;
 }
 
 :root {
-  font-family: 'Rubik', sans-serif;
+  font-family: Rubik, sans-serif;
   color: #202124;
-  background: #ffffff;
+  background: #fff;
   font-synthesis: none;
 }
 
@@ -53,8 +53,8 @@ button {
 
 .header {
   height: 80px;
-  border-bottom: 1px solid #eeeeee;
-  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  background: #fff;
 }
 
 .header__inner {
@@ -81,7 +81,7 @@ button {
 
 .header__nav a {
   font-size: 14px;
-  color: #555555;
+  color: #555;
 }
 
 .header__nav a:hover {
@@ -104,7 +104,7 @@ button {
 
 .header__cart {
   background: #6254e7;
-  color: #ffffff;
+  color: #fff;
 }
 
 /* Hero */
@@ -138,7 +138,7 @@ button {
 
 .hero__description {
   max-width: 480px;
-  color: #666666;
+  color: #666;
   line-height: 1.7;
   margin-bottom: 30px;
 }
@@ -147,7 +147,7 @@ button {
   display: inline-block;
   padding: 15px 24px;
   background: #6254e7;
-  color: #ffffff;
+  color: #fff;
   border-radius: 8px;
   font-weight: 500;
 }
@@ -183,9 +183,9 @@ button {
 
 .goods-card {
   overflow: hidden;
-  border: 1px solid #eeeeee;
+  border: 1px solid #eee;
   border-radius: 12px;
-  background: #ffffff;
+  background: #fff;
   transition:
     box-shadow 0.2s,
     transform 0.2s;
@@ -224,7 +224,7 @@ button {
 
 .goods-card__category {
   margin-top: 10px;
-  color: #999999;
+  color: #999;
   font-size: 13px;
 }
 
@@ -234,7 +234,7 @@ button {
   padding: 12px;
   border-radius: 8px;
   background: #6254e7;
-  color: #ffffff;
+  color: #fff;
 }
 
 .goods-card__button:hover {
@@ -248,11 +248,11 @@ button {
 .footer {
   padding: 30px 0;
   background: #202124;
-  color: #ffffff;
+  color: #fff;
   font-size: 13px;
 }
 
-@media (max-width: 800px) {
+@media (width <= 800px) {
   .header__nav {
     display: none;
   }
@@ -262,7 +262,7 @@ button {
   }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .header__button {
     display: none;
   }
@@ -286,7 +286,7 @@ button {
 }
 
 .catalog .section-heading > p {
-  color: #888888;
+  color: #888;
   font-size: 14px;
 }
 
@@ -304,7 +304,7 @@ button {
   padding: 0 14px;
   border: 1px solid #e5e5e5;
   border-radius: 8px;
-  background: #ffffff;
+  background: #fff;
   font-family: inherit;
   font-size: 14px;
 }
@@ -340,7 +340,7 @@ button {
 
 .catalog-empty {
   padding: 50px 0;
-  color: #888888;
+  color: #888;
   text-align: center;
 }
 
@@ -366,7 +366,7 @@ button {
 
 .cart-empty p {
   margin-bottom: 25px;
-  color: #777777;
+  color: #777;
 }
 
 .cart-heading {
@@ -393,7 +393,7 @@ button {
   display: flex;
   gap: 25px;
   padding: 20px;
-  border: 1px solid #eeeeee;
+  border: 1px solid #eee;
   border-radius: 12px;
 }
 
@@ -423,7 +423,7 @@ button {
 
 .cart-item__price {
   margin-top: 12px;
-  color: #777777;
+  color: #777;
   font-size: 14px;
 }
 
@@ -450,7 +450,7 @@ button {
   cursor: pointer;
 }
 
-@media (max-width: 550px) {
+@media (width <= 550px) {
   .cart-item {
     gap: 12px;
     padding: 12px;
@@ -484,7 +484,7 @@ button {
   flex-direction: column;
   gap: 15px;
   padding: 25px;
-  border: 1px solid #eeeeee;
+  border: 1px solid #eee;
   border-radius: 12px;
 }
 
@@ -504,7 +504,7 @@ button {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid #dddddd;
+  border: 1px solid #ddd;
   border-radius: 8px;
   font-family: inherit;
 }
@@ -544,7 +544,7 @@ button {
 
 .checkout-success p {
   margin-bottom: 12px;
-  color: #666666;
+  color: #666;
 }
 
 .checkout-success .order-number {
@@ -584,7 +584,7 @@ button {
 
 .orders-empty p {
   margin-bottom: 25px;
-  color: #777777;
+  color: #777;
 }
 
 .orders-list {
@@ -595,7 +595,7 @@ button {
 
 .order-card {
   padding: 25px;
-  border: 1px solid #eeeeee;
+  border: 1px solid #eee;
   border-radius: 12px;
 }
 
@@ -605,7 +605,7 @@ button {
   align-items: center;
   gap: 15px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #eeeeee;
+  border-bottom: 1px solid #eee;
 }
 
 .order-card__header h2 {
@@ -614,7 +614,7 @@ button {
 }
 
 .order-card__header p {
-  color: #888888;
+  color: #888;
   font-size: 13px;
 }
 
@@ -648,7 +648,7 @@ button {
   justify-content: space-between;
   gap: 15px;
   padding: 10px 0;
-  border-bottom: 1px solid #eeeeee;
+  border-bottom: 1px solid #eee;
   font-size: 14px;
 }
 
@@ -658,11 +658,11 @@ button {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
-  color: #777777;
+  color: #777;
   font-size: 13px;
 }
 
-@media (max-width: 550px) {
+@media (width <= 550px) {
   .order-card {
     padding: 16px;
   }
@@ -694,12 +694,12 @@ button {
 
 .cart-total {
   margin-top: 20px;
-  border-top: 1px solid #eeeeee;
+  border-top: 1px solid #eee;
 }
 
 .checkout-total,
 .order-card__total {
-  border-top: 1px solid #eeeeee;
+  border-top: 1px solid #eee;
 }
 
 .popular-carousel {
@@ -764,7 +764,7 @@ button {
   text-decoration: none;
 }
 
-@media (max-width: 800px) {
+@media (width <= 800px) {
   .popular-carousel__items {
     grid-template-columns: 1fr;
   }
