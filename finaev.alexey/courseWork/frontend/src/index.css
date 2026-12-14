@@ -822,7 +822,7 @@ button {
   border-radius: 6px;
 }
 
-.auth-tabs button.active {
+.auth-tabs .active {
   background: #222;
   color: white;
   border-color: #222;
